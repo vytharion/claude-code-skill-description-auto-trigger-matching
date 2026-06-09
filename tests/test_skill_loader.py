@@ -40,6 +40,19 @@ def test_greet_skill_description_mentions_a_trigger_phrase():
     assert "greet" in text or "hello" in text
 
 
+def test_welcome_skill_stub_is_registered():
+    names = {s.name for s in load_skills(REPO_ROOT)}
+    assert "welcome" in names
+
+
+def test_welcome_skill_description_overlaps_greet_vocabulary():
+    by_name = {s.name: s for s in load_skills(REPO_ROOT)}
+    welcome = by_name["welcome"].description.lower()
+    assert "hello" in welcome
+    assert "greet" in welcome
+    assert "open" in welcome
+
+
 def test_skill_loader_returns_empty_list_when_no_skills_dir(tmp_path):
     assert load_skills(tmp_path) == []
 

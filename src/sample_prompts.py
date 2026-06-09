@@ -8,6 +8,17 @@ POSITIVE_GREET_PROMPTS: tuple[str, ...] = (
     "Send a quick greeting to the channel.",
 )
 
+POSITIVE_WELCOME_PROMPTS: tuple[str, ...] = (
+    "Welcome the new hire to our team.",
+    "Open a warm onboarding conversation for our newcomer.",
+    "Greet our newest team member as they onboard.",
+)
+
+AMBIGUOUS_PROMPTS: tuple[str, ...] = (
+    "Can you say hello to my new teammate?",
+    "Open the conversation with a friendly hello.",
+)
+
 NEGATIVE_PROMPTS: tuple[str, ...] = (
     "What is the weather tomorrow in Tokyo?",
     "Compile the Rust binary and run the integration suite.",
