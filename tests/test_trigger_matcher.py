@@ -5,10 +5,11 @@ from pathlib import Path
 import pytest
 
 from sample_prompts import (
-    AMBIGUOUS_PROMPTS,
     NEGATIVE_PROMPTS,
     POSITIVE_GREET_PROMPTS,
     POSITIVE_WELCOME_PROMPTS,
+    PREVIOUSLY_AMBIGUOUS_PROMPTS,
+    PREVIOUSLY_AMBIGUOUS_PROMPT_RESOLUTIONS,
 )
 from skill_loader import load_skills
 from trigger_matcher import best_match, keywords, score_prompt, tokenize
@@ -79,30 +80,39 @@ def test_neither_skill_fires_on_unrelated_prompts(prompt, skills):
     )
 
 
-@pytest.mark.parametrize("prompt", AMBIGUOUS_PROMPTS)
-def test_overlapping_skills_collide_with_tied_scores(prompt, skills):
+@pytest.mark.parametrize("prompt", PREVIOUSLY_AMBIGUOUS_PROMPTS)
+def test_step4_previously_tied_prompts_now_have_a_strict_winner(prompt, skills):
     ranked = score_prompt(prompt, skills)
-    top_two = ranked[:2]
-    assert top_two[0].score > 0, (
-        f"expected nonzero top score on ambiguous prompt: {prompt!r}"
-    )
-    assert top_two[0].score == top_two[1].score, (
-        f"expected top two skills to tie on {prompt!r}; got "
-        f"{top_two[0].skill.name}={top_two[0].score} vs "
-        f"{top_two[1].skill.name}={top_two[1].score}"
-    )
-    names = {m.skill.name for m in top_two}
-    assert names == {"greet", "welcome"}, (
-        f"expected greet and welcome to tie on {prompt!r}; got {names}"
+    top, runner_up = ranked[0], ranked[1]
+    assert top.score > 0, f"expected nonzero top score on {prompt!r}"
+    assert top.score > runner_up.score, (
+        f"step 4 refactor should break the tie on {prompt!r}; got "
+        f"{top.skill.name}={top.score} vs {runner_up.skill.name}={runner_up.score}"
     )
 
 
-def test_ambiguous_winner_is_decided_only_by_load_order(skills):
+@pytest.mark.parametrize(
+    "prompt,expected_winner", PREVIOUSLY_AMBIGUOUS_PROMPT_RESOLUTIONS
+)
+def test_step4_previously_tied_prompts_route_to_expected_skill(
+    prompt, expected_winner, skills
+):
+    match = best_match(prompt, skills)
+    assert match is not None, f"step 4 expects a match on {prompt!r}"
+    assert match.skill.name == expected_winner, (
+        f"step 4 expects {expected_winner!r} to win on {prompt!r}; "
+        f"got {match.skill.name!r}"
+    )
+
+
+def test_step4_winner_is_stable_across_load_order(skills):
     prompt = "Open the conversation with a friendly hello."
     ranked_forward = score_prompt(prompt, skills)
     ranked_reverse = score_prompt(prompt, list(reversed(list(skills))))
+    assert ranked_forward[0].skill.name == ranked_reverse[0].skill.name, (
+        "step 4 refactor should make the winner depend on score, not load order"
+    )
     assert ranked_forward[0].score == ranked_reverse[0].score
-    assert ranked_forward[0].skill.name != ranked_reverse[0].skill.name
 
 
 def test_empty_skill_list_yields_no_match():

@@ -1,12 +1,18 @@
 ---
 name: greet
-description: Send a friendly greeting. Use when the user wants to say hello, greet someone by name, or open a conversation warmly.
+description: Send a brief friendly greeting like hi or hello. Use when the user wants to greet a teammate, send a quick hi, drop a casual salutation, or reply with a friendly hello. Reserved for acknowledging existing contacts.
 ---
 
 # Greet
 
-A placeholder skill used as the anchor for later auto-trigger experiments.
+Step 4 rewrites this description around three deliberate moves: concrete
+action verbs (`send`, `drop`, `reply`, `greet`), explicit trigger
+phrases (`send a quick hi`, `drop a casual salutation`, `reply with a
+friendly hello`), and a scope qualifier (`reserved for acknowledging
+existing contacts`) that pushes the onboarding ground outside this
+skill's claim.
 
-The body intentionally stays empty of behaviour. Subsequent steps will
-rewrite the `description` field above to study how wording changes
-Claude Code's skill auto-trigger matching.
+The previously shared vocabulary with `welcome` — `open`, `conversation`,
+`newcomer`, `onboarding`, `warm`, `new` — has been stripped from the
+description so the token-overlap matcher has clean discriminators to
+work with.

@@ -14,9 +14,14 @@ POSITIVE_WELCOME_PROMPTS: tuple[str, ...] = (
     "Greet our newest team member as they onboard.",
 )
 
-AMBIGUOUS_PROMPTS: tuple[str, ...] = (
+PREVIOUSLY_AMBIGUOUS_PROMPTS: tuple[str, ...] = (
     "Can you say hello to my new teammate?",
     "Open the conversation with a friendly hello.",
+)
+
+PREVIOUSLY_AMBIGUOUS_PROMPT_RESOLUTIONS: tuple[tuple[str, str], ...] = (
+    ("Can you say hello to my new teammate?", "greet"),
+    ("Open the conversation with a friendly hello.", "greet"),
 )
 
 NEGATIVE_PROMPTS: tuple[str, ...] = (
