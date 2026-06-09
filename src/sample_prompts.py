@@ -30,3 +30,13 @@ NEGATIVE_PROMPTS: tuple[str, ...] = (
     "Explain how TCP congestion control reacts to packet loss.",
     "Refactor the invoice service to use dependency injection.",
 )
+
+ANTI_PATTERN_SKILL_NAMES: frozenset[str] = frozenset({
+    "vague_helper",
+    "broad_handler",
+    "buzzword_skill",
+})
+
+CONCRETE_POSITIVE_PROMPTS: tuple[str, ...] = (
+    POSITIVE_GREET_PROMPTS + POSITIVE_WELCOME_PROMPTS
+)

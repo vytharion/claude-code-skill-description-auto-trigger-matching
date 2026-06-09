@@ -48,7 +48,10 @@ def test_score_prompt_is_sorted_descending_by_score(skills):
 
 def test_step3_loads_both_overlapping_skills(skills):
     names = {s.name for s in skills}
-    assert names == {"greet", "welcome"}
+    assert {"greet", "welcome"}.issubset(names), (
+        "step 3's overlapping pair must remain registered even after "
+        f"step 5 adds anti-pattern skills; got {sorted(names)!r}"
+    )
 
 
 @pytest.mark.parametrize("prompt", POSITIVE_GREET_PROMPTS)
